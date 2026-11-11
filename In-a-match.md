@@ -47,14 +47,18 @@ Why the overlay waits: the game's own survivor list is only visible once the Tab
 
 Settings → Options starts with a choice: **Hotkey** (the default: you press the capture key, which you can change just below) or **Automatic**. In automatic mode you no longer press the capture key:
 
-1. **At the start of the match, press Tab** as you would anyway. The toolkit sees the players menu, reads the perks and the map, and draws the overlay.
-2. **Play.** Opening Tab again does not read the menu again for 5 minutes.
+1. **At the start of the match, press Tab and keep the menu open about one second.** The toolkit sees the players menu, reads the perks and the map, and draws the overlay. A tap shorter than half a second can be missed: nothing happens then, just press Tab again a little longer.
+2. **Play.** Opening Tab again changes nothing: the toolkit sees the same allies and keeps the perks already shown.
 3. **At the end, stay on the scoreboard a couple of seconds.** The scoreboard is sent to NightLight, and the overlay removed, only when the match is over for everyone: the game then reveals every player's perks, and the toolkit waits until the four survivors and the killer all show theirs. If you die first, or come back from spectating, the scoreboard you see still hides some perks: the toolkit waits. Press the capture key if you want to send it right away.
 
 The capture key and the clear key keep working exactly as before.
 
+**It only does what you set up.** If NightLight is not in use (no token, or sending turned off in Settings), the end of the match sends nothing and makes no sound: the toolkit just removes the overlay and updates your level.
+
 **What it costs.** While the game is the window in front, the toolkit looks at a thin strip at the top left of the screen (where *PLAYERS* and *MATCH SCOREBOARD* are written) every 2 seconds, and three times in the two seconds after a Tab press. One look takes about 30 ms. When the game is not in front, it looks at nothing.
 
 **What it touches.** Nothing new compared with the capture key: a screenshot of the monitor, the state of the Tab key, and the list of running programs to know the game is in front. The game's memory and files are never read, and nothing is sent to the game. As always, there is no guarantee about anti-cheat: see the README.
+
+**If the first reading is incomplete** (the mouse was on an item or a perk, so the game's own tooltip covered the allies), the toolkit uses the few extra screenshots it takes during the two seconds after the first one (six of them, the first after 0.15 s, so a menu open for one second is enough), and puts the readings together ally by ally; if that is still not enough, it reads the menu again at your next Tab. Keeping Tab open a second or two, with the mouse away from the icons, is enough.
 
 **Limits.** A scoreboard is sent only when all five rows show at least one perk, so a custom match with fewer players, or a player who brought no perk at all, is not sent by itself: use the capture key. After one scoreboard, the next one is not sent by itself for 2.5 minutes (so leaving the page and coming back does not send it twice).

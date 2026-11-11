@@ -47,14 +47,18 @@ Pourquoi l'overlay attend : la liste des survivants du jeu n'est visible qu'une 
 
 Settings → Options commence par un choix : **Hotkey** (par défaut : tu appuies sur la touche de capture, modifiable juste en dessous) ou **Automatic**. En mode automatique, tu n'appuies plus sur la touche de capture :
 
-1. **Au début du match, appuie sur Tab** comme tu le ferais de toute façon. L'outil voit le menu des joueurs, lit les perks et la map, et affiche l'overlay.
-2. **Joue.** Rouvrir Tab ne relit pas le menu pendant 5 minutes.
+1. **Au début du match, appuie sur Tab et garde le menu ouvert environ une seconde.** L'outil voit le menu des joueurs, lit les perks et la map, et affiche l'overlay. Un appui de moins d'une demi-seconde peut passer inaperçu : il ne se passe alors rien, refais simplement Tab un peu plus longtemps.
+2. **Joue.** Rouvrir Tab ne change rien : l'outil voit les mêmes alliés et garde les perks déjà affichées.
 3. **À la fin, reste deux secondes sur le tableau de fin.** Le tableau part sur NightLight, et l'overlay est retiré, seulement quand le match est terminé pour tout le monde : le jeu dévoile alors les perks de chaque joueur, et l'outil attend que les quatre survivants et le tueur affichent les leurs. Si tu meurs en premier, ou si tu reviens du mode spectateur, le tableau que tu vois cache encore des perks : l'outil attend. Appuie sur la touche de capture si tu veux l'envoyer tout de suite.
 
 La touche de capture et la touche qui retire l'overlay marchent exactement comme avant.
 
+**Il ne fait que ce que tu as configuré.** Si NightLight n'est pas utilisé (pas de jeton, ou envoi désactivé dans Settings), la fin du match n'envoie rien et ne fait aucun son : l'outil retire seulement l'overlay et met ton niveau à jour.
+
 **Ce que ça coûte.** Tant que le jeu est la fenêtre au premier plan, l'outil regarde une fine bande en haut à gauche de l'écran (là où sont écrits *PLAYERS* et *MATCH SCOREBOARD*) toutes les 2 secondes, et trois fois dans les deux secondes qui suivent un appui sur Tab. Un coup d'œil prend environ 30 ms. Quand le jeu n'est pas au premier plan, il ne regarde rien.
 
 **Ce que ça touche.** Rien de nouveau par rapport à la touche de capture : une capture de l'écran, l'état de la touche Tab, et la liste des programmes lancés pour savoir que le jeu est au premier plan. La mémoire et les fichiers du jeu ne sont jamais lus, et rien n'est envoyé au jeu. Comme toujours, aucune garantie vis-à-vis de l'anti-triche : voir le README.
+
+**Si la première lecture est incomplète** (la souris était sur un objet ou une perk, donc l'infobulle du jeu cachait les alliés), l'outil se sert des quelques captures supplémentaires qu'il prend dans les deux secondes qui suivent la première (six, dont la première après 0,15 s : un menu ouvert une seconde suffit), et assemble les lectures allié par allié ; si ça ne suffit toujours pas, il relit le menu à ton prochain Tab. Garder Tab ouvert une à deux secondes, la souris loin des icônes, suffit.
 
 **Limites.** Un tableau n'est envoyé que si les cinq lignes montrent au moins une perk, donc un match personnalisé avec moins de joueurs, ou un joueur venu sans aucune perk, ne part pas tout seul : utilise la touche de capture. Après un tableau, le suivant ne part pas tout seul pendant 2 min 30 (pour que quitter la page puis y revenir ne l'envoie pas deux fois).
